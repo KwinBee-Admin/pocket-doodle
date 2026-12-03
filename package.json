@@ -1,0 +1,18 @@
+{
+  "name": "pocket-doodle",
+  "version": "1.0.0",
+  "description": "A phone-first multiplayer draw-and-guess game",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "online": "node server.js --online"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

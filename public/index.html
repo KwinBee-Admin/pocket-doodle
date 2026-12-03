@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1d1b3a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pocket Doodle">
+  <title>Pocket Doodle</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="screen-home" class="screen active">
+    <div class="home">
+      <div class="logo" aria-label="Pocket Doodle">Pocket<span>Doodle</span></div>
+      <p class="tagline">Draw, guess &amp; laugh — built for phones.</p>
+
+      <div class="card home-card">
+        <button id="avatar-btn" class="avatar-btn" type="button" aria-label="Change avatar">🐶</button>
+        <small class="muted">Tap to change your avatar</small>
+        <input id="name-input" class="field" maxlength="16" placeholder="Your name" autocomplete="nickname" enterkeyhint="done" spellcheck="false">
+
+        <div id="invite-box" class="invite-box" hidden>
+          <p>You're invited to room <b id="invite-code"></b></p>
+          <button id="join-invite-btn" class="btn primary big" type="button">Join game</button>
+        </div>
+
+        <button id="create-btn" class="btn primary big" type="button">Create a room</button>
+        <div class="or"><span>or join with a code</span></div>
+        <div class="join-row">
+          <input id="code-input" class="field code-field" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button id="join-btn" class="btn" type="button">Join</button>
+        </div>
+      </div>
+      <p class="muted small center">Tip: “Add to Home Screen” for full-screen play.</p>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="screen-lobby" class="screen">
+    <div class="lobby">
+      <header class="lobby-head">
+        <button id="lobby-leave" class="icon-btn" type="button" aria-label="Leave room">←</button>
+        <div class="room-code-box">
+          <span class="muted small">Room code</span>
+          <span id="lobby-code" class="room-code">----</span>
+        </div>
+        <button id="lobby-share" class="btn small" type="button">Invite</button>
+      </header>
+
+      <div class="card invite-card">
+        <img id="qr" class="qr" alt="QR code to join this room" width="120" height="120">
+        <div class="invite-text">
+          <p id="invite-scope" class="small invite-scope"></p>
+          <p class="small muted">Friends scan the QR code or open:</p>
+          <p id="invite-link" class="invite-link"></p>
+          <button id="copy-link" class="btn small" type="button">Copy link</button>
+        </div>
+      </div>
+
+      <h3 class="section-title">Players <span id="lobby-count" class="muted"></span></h3>
+      <div id="lobby-players" class="player-grid"></div>
+
+      <h3 class="section-title">Settings <span id="host-note" class="muted small"></span></h3>
+      <div class="card settings">
+        <div id="steppers"></div>
+        <label class="field-label" for="custom-words">Custom words <span class="muted small">(comma or new line)</span></label>
+        <textarea id="custom-words" class="field" rows="3" placeholder="e.g. chai, auto rickshaw, cricket bat" spellcheck="false"></textarea>
+        <label class="check"><input id="custom-only" type="checkbox"> Use only my custom words</label>
+      </div>
+    </div>
+    <div class="lobby-foot">
+      <button id="start-btn" class="btn primary big" type="button">Start game</button>
+      <p id="wait-text" class="muted center" hidden></p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen">
+    <header class="topbar">
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="t-bg" cx="22" cy="22" r="19"/><circle class="t-fg" id="timer-ring" cx="22" cy="22" r="19"/></svg>
+        <span id="timer-text"></span>
+      </div>
+      <div class="word-area">
+        <div id="round-label" class="round-label"></div>
+        <div id="word" class="word"></div>
+      </div>
+      <button id="menu-btn" class="icon-btn" type="button" aria-label="Menu">⋮</button>
+    </header>
+
+    <div class="main">
+      <div class="stage" id="stage">
+        <div class="board-wrap" id="board-wrap">
+          <canvas id="board" width="800" height="600"></canvas>
+          <div id="overlay" class="overlay hidden"></div>
+          <div id="reactions" class="reactions"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="tools" id="tools">
+          <div class="palette" id="palette"></div>
+          <div class="toolrow">
+            <button class="tool active" data-tool="brush" type="button" aria-label="Brush"><svg viewBox="0 0 24 24"><path d="M14.1 4.6l5.3 5.3-9.9 9.9H4.2v-5.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="tool" data-tool="eraser" type="button" aria-label="Eraser"><svg viewBox="0 0 24 24"><path d="M8 20h12M4.5 14.5l9-9a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L11 18H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="tool" data-tool="fill" type="button" aria-label="Fill"><svg viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-7 7z M19 15c0 0 2 2.4 2 3.6a2 2 0 0 1-4 0c0-1.2 2-3.6 2-3.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+            <button class="tool" id="size-btn" type="button" aria-label="Brush size"><span class="size-dot" id="size-dot"></span></button>
+            <button class="tool" id="undo-btn" type="button" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="tool" id="clear-btn" type="button" aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+
+        <div class="strip" id="strip"></div>
+        <div class="log" id="log" aria-live="polite"></div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <button id="react-btn" class="icon-btn react-btn" type="button" aria-label="Reactions">😊</button>
+          <input id="chat-input" class="field" maxlength="100" placeholder="Type your guess…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+          <button id="send-btn" class="send-btn" type="submit" aria-label="Send">➤</button>
+        </form>
+        <div id="react-pop" class="react-pop" hidden></div>
+      </div>
+    </div>
+
+    <div id="menu" class="menu" hidden>
+      <button id="m-sound" type="button"></button>
+      <button id="m-invite" type="button">Copy invite link</button>
+      <button id="m-full" type="button">Full screen</button>
+      <button id="m-leave" type="button" class="danger">Leave game</button>
+    </div>
+
+    <div id="gameover" class="modal" hidden>
+      <div class="sheet">
+        <h2>🏆 Final scores</h2>
+        <div id="podium" class="podium"></div>
+        <ol id="final-list" class="final-list"></ol>
+        <div id="go-actions" class="go-actions"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="conn" class="conn" hidden>Reconnecting…</div>
+  <div id="toast" class="toast" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

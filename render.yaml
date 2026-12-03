@@ -1,0 +1,10 @@
+# Render Blueprint: one free web service running the game server (WebSockets included).
+services:
+  - type: web
+    name: pocket-doodle
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true

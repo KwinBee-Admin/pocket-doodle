@@ -1,0 +1,13 @@
+{
+  "name": "Pocket Doodle",
+  "short_name": "Doodle",
+  "description": "Draw, guess & laugh with friends — built for phones.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1d1b3a",
+  "theme_color": "#1d1b3a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
