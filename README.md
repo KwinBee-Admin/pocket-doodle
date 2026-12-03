@@ -2,6 +2,8 @@
 
 A multiplayer draw-and-guess game built phone-first.
 
+**Play now: https://pocket-doodle.onrender.com**: open it on your phone, create a room and share the invite.
+
 ## Put it online permanently
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/KwinBee-Admin/pocket-doodle)
